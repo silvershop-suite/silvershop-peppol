@@ -1,0 +1,70 @@
+{
+    "name": "silvershop-suite/peppol",
+    "description": "Sends the e-invoices of SilverShop through a Peppol access point: queued at issue, retried, with the delivery status on the document. Provider-agnostic, with a file transmitter for manual uploads.",
+    "type": "silverstripe-vendormodule",
+    "keywords": ["silverstripe", "silvershop", "peppol", "e-invoice", "access point", "belgium"],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Remy Vaartjes",
+            "email": "remy@xd.nl",
+            "role": "Lead developer"
+        },
+        {
+            "name": "SilverShop-Suite Contributors"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/silvershop-suite/silvershop-ledger.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/silvershop-suite/silvershop-e-invoice.git"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "silverstripe/framework": "^6.0",
+        "silvershop/core": "^6.2",
+        "silvershop-suite/invoicing": "^1.6",
+        "silvershop-suite/e-invoice": "^1.0",
+        "lekoala/silverstripe-cms-actions": "^2.0"
+    },
+    "require-dev": {
+        "omnipay/dummy": "^3.0",
+        "phpunit/phpunit": "^11.0",
+        "silverstripe/sqlite3": "^4",
+        "symbiote/silverstripe-queuedjobs": "^6.0"
+    },
+    "suggest": {
+        "symbiote/silverstripe-queuedjobs": "Runs the Peppol queue as a job instead of the cron task.",
+        "silvershop-suite/vat-compliance": "The customer's VAT number, from which its Peppol ID is made."
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "SilverShop\\Peppol\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SilverShop\\Peppol\\Tests\\": "tests/php/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

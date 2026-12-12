@@ -1,0 +1,25 @@
+---
+Name: silvershop-peppol
+After:
+  - '#silvershop-einvoice'
+---
+SilverShop\Invoicing\ShopInvoice:
+  extensions:
+    - SilverShop\Peppol\Extension\DocumentPeppolExtension
+SilverShop\Invoicing\ShopCreditMemo:
+  extensions:
+    - SilverShop\Peppol\Extension\DocumentPeppolExtension
+SilverShop\Invoicing\InvoiceAdmin:
+  extensions:
+    - SilverShop\Peppol\Extension\DocumentsAdminExtension
+SilverShop\Invoicing\CreditMemoAdmin:
+  extensions:
+    - SilverShop\Peppol\Extension\DocumentsAdminExtension
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - SilverShop\Peppol\Extension\PeppolSettingsExtension
+
+SilverStripe\Core\Injector\Injector:
+  # The access point. A provider's adapter takes its place; until then the files go to a folder for a manual upload.
+  SilverShop\Peppol\AccessPoint\AccessPoint:
+    class: SilverShop\Peppol\AccessPoint\FileTransmitter
